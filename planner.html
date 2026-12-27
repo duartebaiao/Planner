@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>Planner 2027</title>
+<meta name="claude:search" content="Planner pessoal de 2027 em português para organizar faculdade, treinos e lazer. Define metas do ano com prazos, junta o que se quer fazer em cada mês, distribui pelas semanas e marca o dia e a hora. Calendário semanal, agenda e lista de tarefas com faixa amarela e três cores por área.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17171b);--ink:light-dark(#19191f,#f3f2ee);--mut:light-dark(#5d5d68,#b0afb8);--line:light-dark(#dcdce2,#3a3a43);--soft:light-dark(#f5f5f7,#222228);--band:light-dark(#ffd338,#57440a);--fac:light-dark(#2456e6,#93b2ff);--tre:light-dark(#cf3a19,#ff9b82);--laz:light-dark(#0b7a53,#62d5a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.1;margin:0}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px}h3{font-size:17px}p{margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
+button{cursor:pointer;font-weight:600}button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--fac);outline-offset:2px}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}label input,label select{color:var(--ink);font-size:16px;width:100%}
+.fac{--c:var(--fac)}.tre{--c:var(--tre)}.laz{--c:var(--laz)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);padding:16px 0 22px}
+.top,.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+nav{display:flex;gap:4px}nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:8px}nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.head{margin:22px 0 18px}.mv{display:flex;gap:6px}.mv button{background:transparent;border-color:var(--ink)}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.prog div{font-weight:600}.prog span{display:block;font-weight:400;font-size:14px}
+.prog i{display:block;height:10px;border-radius:5px;margin-top:6px;background:light-dark(#fff,#2b2205);overflow:hidden}.prog b{display:block;height:100%;background:var(--c)}
+</style>
+<header><div class="in">
+<div class="top"><strong>Planner 2027</strong><nav><a href="#semana">Semana</a><a href="#mes">Mês</a><a href="#ano">Ano</a></nav></div>
+<div class="head"><h1 id="title">A abrir…</h1><div class="mv" id="mv"><button id="prev" aria-label="Anterior">←</button><button id="now">Hoje</button><button id="next" aria-label="Seguinte">→</button></div></div>
+<div class="prog" id="prog"></div>
+</div></header>
+<style>
+main{padding-block:20px 90px}
+.quick{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:20px}.quick label{flex:1 1 130px}.quick .w{flex:4 1 260px}
+.note{background:var(--soft);border-radius:8px;padding:10px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.days{display:grid;gap:0}.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:12px 0;min-height:68px}
+.day.hoje h3{color:var(--tre)}.day h3 small{display:block;font:400 14px Figtree,sans-serif;color:var(--mut)}
+.over{background:var(--soft);outline:2px dashed var(--mut);outline-offset:-2px}
+.it{display:flex;align-items:flex-start;gap:2px;margin-bottom:4px;border-radius:8px;background:color-mix(in srgb,var(--c) 13%,var(--bg))}
+.it input{appearance:none;flex:none;width:44px;min-height:44px;margin:0;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.it input::before{content:"";width:20px;height:20px;border:2px solid var(--c);border-radius:6px}.it input:checked::before{background:var(--c);box-shadow:inset 0 0 0 3px var(--bg)}
+.it button{flex:1;border:0;background:none;text-align:start;font-weight:500;padding:10px 10px 10px 0;line-height:1.5;overflow-wrap:break-word}
+.it small{display:block;font-size:13px;color:var(--c);font-weight:600}.it.ok button{text-decoration:line-through;color:var(--mut)}
+.none{color:var(--mut);font-size:15px;padding-block:8px}
+.tray{margin-bottom:22px;padding:14px;border-radius:12px;background:var(--soft)}.tray h2{font-size:20px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 10px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}.wk{border-top:3px solid var(--ink);padding-top:10px;min-height:120px}.wk h3{margin-bottom:10px}.wk h3 button{border:0;background:none;padding:0;font:inherit;text-decoration:underline;text-underline-offset:4px;text-align:start}
+.goals{display:grid;gap:4px;margin-bottom:32px}.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}.months button{text-align:start;padding:12px;height:auto}.months small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+@media(min-width:1060px){.days{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.day{display:block;border-top:3px solid var(--line);min-height:300px}.day.hoje{border-color:var(--tre)}.day h3{margin-bottom:10px}}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(460px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#0008}dialog form{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.act{display:flex;flex-wrap:wrap;gap:8px}.act .main{margin-inline-start:auto}
+.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px}.chk input{width:20px;min-height:20px;accent-color:var(--ink)}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}#toast button{background:none;color:inherit;border-color:currentColor}
+</style>
+<main class="in">
+<div class="note" id="status" role="status">A carregar o teu planner…</div>
+<form class="quick" id="quick">
+<label class="w">O que queres fazer?<input id="q-t" maxlength="200" required autocomplete="off"></label>
+<label>Área<select id="q-a"></select></label>
+<label id="l-p"><span id="q-pl">Dia</span><select id="q-p"></select></label>
+<label id="l-h">Hora (opcional)<input id="q-h" type="time"></label>
+<label id="l-r">Repetir<select id="q-r"><option value="1">Não repetir</option><option value="4">4 semanas</option><option value="8">8 semanas</option><option value="12">12 semanas</option><option value="16">16 semanas</option></select></label>
+<label id="l-d">Prazo<input id="q-d" type="date" min="2026-12-28" max="2027-12-31"></label>
+<button class="main">Adicionar</button></form>
+<div id="view"></div>
+<p style="margin-top:36px"><button id="io">Copiar ou importar dados</button></p>
+</main>
+<dialog id="io-d" aria-labelledby="io-h"><form id="io-f"><h2 id="io-h">Os teus dados</h2>
+<p>Copia este texto para guardares uma cópia ou levares tudo para outro browser. Para importar, substitui-o pelo texto que copiaste e carrega em Importar.</p>
+<label>Dados<textarea id="io-t" rows="8" spellcheck="false" style="font:14px/1.4 ui-monospace,monospace;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea></label>
+<p id="io-m" role="status"></p>
+<div class="act"><button type="button" id="io-x">Fechar</button><button type="button" id="io-c">Copiar</button><button class="main">Importar</button></div></form></dialog>
+<dialog id="dlg" aria-labelledby="d-h"><form id="d-f"><h2 id="d-h">Editar</h2>
+<label>Nome<input id="d-t" maxlength="200" required></label>
+<label>Área<select id="d-a"></select></label>
+<div id="d-item" style="display:grid;gap:12px"><div class="two"><label>Mês<select id="d-m"></select></label><label>Semana<select id="d-w"></select></label></div>
+<div class="two"><label>Dia<select id="d-d"></select></label><label>Hora<input id="d-time" type="time"></label></div>
+<label class="chk"><input id="d-p" type="checkbox">Prioridade da semana</label></div>
+<label id="d-goal">Prazo<input id="d-due" type="date" min="2026-12-28" max="2027-12-31"></label>
+<div class="act"><button type="button" id="d-del">Apagar</button><button type="button" id="d-x">Cancelar</button><button class="main">Guardar</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>Anular</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),A={fac:'Faculdade',tre:'Treinos',laz:'Lazer'};
+const M='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
+const D=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const F=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return F(d)};
+const mon=s=>add(s,-((P(s).getDay()+6)%7));
+const today=()=>F(new Date()),W0='2026-12-28',W1='2027-12-27',lim=(s,a,b)=>s<a?a:s>b?b:s;
+const mk=i=>'2027-'+String(i+1).padStart(2,'0'),mi=m=>+m.slice(5)-1,cap=s=>s[0].toUpperCase()+s.slice(1);
+const curW=()=>lim(mon(today()),W0,W1),curM=()=>lim(today().slice(0,7),'2027-01','2027-12');
+const wm=w=>lim(add(w,3).slice(0,7),'2027-01','2027-12');
+const weeks=m=>{const r=[];let w=mon(m+'-01');while(w.slice(0,7)<=m){r.push(w);w=add(w,7)}return r};
+const span=w=>{const a=P(w),b=P(add(w,6));return a.getMonth()===b.getMonth()?`${a.getDate()} a ${b.getDate()} de ${M[b.getMonth()]}`:`${a.getDate()} ${M[a.getMonth()].slice(0,3)} a ${b.getDate()} ${M[b.getMonth()].slice(0,3)}`};
+const mo=x=>x.d&&x.d>='2027'?x.d.slice(0,7):x.m;
+const opt=(l,v)=>l.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
+let view='semana',W=curW(),MM=curM(),items=new Map,goals=new Map,db=null,ready=false,loaded={},edit=null,tt;
+const chain={};
+// Fora do Claude os dados ficam no localStorage deste browser.
+const KEY='planner2027';let local=false;
+function save(){if(!local)return;try{localStorage.setItem(KEY,JSON.stringify({itens:Object.fromEntries(items),metas:Object.fromEntries(goals)}))}catch{status('Este browser não está a deixar guardar. Copia os dados antes de fechar a página.')}}
+function load(){const o=JSON.parse(localStorage.getItem(KEY)||'{}');items=new Map(Object.entries(o.itens||{}));goals=new Map(Object.entries(o.metas||{}))}
+const fail=()=>say('Não foi possível guardar. Verifica a ligação e tenta de novo.');
+function put(col,id,o){
+  (col==='itens'?items:goals).set(id,o);save();draw();
+  if(db)chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc(col+'/'+id).set(o)).catch(fail);
+}
+function del(col,id){
+  (col==='itens'?items:goals).delete(id);save();draw();
+  if(db)chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc(col+'/'+id).delete()).catch(fail);
+}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function say(t,undo){const b=$('toast');b.firstElementChild.textContent=t;b.lastElementChild.hidden=!undo;b.lastElementChild.onclick=()=>{b.hidden=true;undo()};b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,7000)}
+const sort=l=>l.sort((a,b)=>(a[1].h||'99').localeCompare(b[1].h||'99')||(b[1].p?1:0)-(a[1].p?1:0)||a[1].c-b[1].c);
+const li=([id,x],day)=>`<div class="it ${A[x.a]?x.a:'fac'}${x.ok?' ok':''}" draggable="true" data-id="${esc(id)}"><input type="checkbox" data-k="c${esc(id)}" aria-label="Feito: ${esc(x.t)}"${x.ok?' checked':''}><button data-k="b${esc(id)}">${esc(x.t)}<small>${esc([x.p?'Prioridade':'',day&&x.d?D[(P(x.d).getDay()+6)%7]:'',x.h,A[x.a]].filter(Boolean).join(' · '))}</small></button></div>`;
+const list=(l,e,day)=>l.length?sort(l).map(x=>li(x,day)).join(''):`<p class="none">${e}</p>`;
+function prog(l){$('prog').innerHTML=Object.entries(A).map(([k,n])=>{const a=l.filter(x=>x[1].a===k),d=a.filter(x=>x[1].ok).length;return`<div class="${k}">${n}<span>${a.length?`${d} de ${a.length} ${a.length>1?'feitos':'feito'}`:'Nada marcado'}</span><i><b style="width:${a.length?d/a.length*100:0}%"></b></i></div>`}).join('')}
+function draw(){
+  const k=document.activeElement?.dataset?.k,all=[...items];let h='';
+  if(view==='semana'){
+    const l=all.filter(x=>x[1].w===W);prog(l);$('title').textContent=cap(span(W));
+    const old=W===curW()?all.filter(x=>x[1].w===add(W,-7)&&!x[1].ok):[];
+    if(old.length)h+=`<div class="note"><span>${old.length===1?'Ficou 1 coisa':`Ficaram ${old.length} coisas`} por fazer na semana passada.</span><button data-carry>Passar para esta semana</button></div>`;
+    const m=wm(W),b=all.filter(x=>!x[1].w&&x[1].m===m).length;
+    if(b)h+=`<div class="note"><span>${b} por distribuir em ${M[mi(m)]}.</span><button data-gom="${m}">Distribuir</button></div>`;
+    h+=`<section class="tray" data-w="${W}" data-d=""><h2>Esta semana, sem dia fixo</h2><div class="cards">${list(l.filter(x=>!x[1].d),'O que quiseres fazer sem escolher já o dia aparece aqui.')}</div></section><div class="days">`;
+    h+=D.map((n,i)=>{const d=add(W,i);return`<section class="day${d===today()?' hoje':''}" data-w="${W}" data-d="${d}"><h3>${n}<small>${P(d).getDate()} ${M[P(d).getMonth()].slice(0,3)}</small></h3><div>${list(l.filter(x=>x[1].d===d),'Livre')}</div></section>`}).join('')+'</div>';
+  }else if(view==='mes'){
+    const l=all.filter(x=>mo(x[1])===MM);prog(l);$('title').textContent=cap(M[mi(MM)]);
+    h=`<section class="tray" data-w="" data-d=""><h2>Por distribuir</h2><div class="cards">${list(l.filter(x=>!x[1].w),`Escreve aqui tudo o que queres fazer em ${M[mi(MM)]}. Depois toca em cada coisa para lhe dar uma semana, ou arrasta-a no computador.`)}</div></section><div class="weeks">`+
+    weeks(MM).map(w=>`<section class="wk" data-w="${w}" data-d=""><h3><button data-gow="${w}">${span(w)}</button></h3>${list(l.filter(x=>x[1].w===w),'Nada marcado',1)}</section>`).join('')+'</div>';
+  }else{
+    const g=[...goals].sort((a,b)=>(a[1].d||'9').localeCompare(b[1].d||'9'));prog(g);$('title').textContent='Metas de 2027';
+    h=`<div class="goals">${g.length?g.map(([id,x])=>{const n=x.d?Math.round((P(x.d)-P(today()))/864e5):0;return`<div class="it ${A[x.a]?x.a:'fac'}${x.ok?' ok':''}" data-id="${esc(id)}"><input type="checkbox" data-k="c${esc(id)}" aria-label="Cumprida: ${esc(x.t)}"${x.ok?' checked':''}><button data-k="b${esc(id)}">${esc(x.t)}<small>${esc(A[x.a])}${x.d?` · até ${P(x.d).getDate()} de ${M[P(x.d).getMonth()]}${x.ok?'':n>1?`, faltam ${n} dias`:n===1?', é amanhã':n===0?', é hoje':', prazo passado'}`:''}</small></button></div>`}).join(''):'<p class="none">Começa com 3 a 5 metas. Dá a cada uma um resultado que consigas medir e um prazo.</p>'}</div><h2>Os meses</h2><div class="months">${M.map((n,i)=>{const l=all.filter(x=>mo(x[1])===mk(i));return`<button data-gom="${mk(i)}">${cap(n)}<small>${l.length?`${l.filter(x=>x[1].ok).length} de ${l.length} feitos`:'Por planear'}</small></button>`}).join('')}</div>`;
+  }
+  $('view').innerHTML=h;
+  if(k)[...$('view').querySelectorAll('[data-k]')].find(e=>e.dataset.k===k)?.focus({preventScroll:true});
+}
+function bar(){
+  const s=view==='semana',m=view==='mes',a=view==='ano';
+  document.querySelectorAll('nav a').forEach(e=>e.hash==='#'+view?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  $('mv').hidden=$('l-p').hidden=a;$('l-h').hidden=$('l-r').hidden=!s;$('l-d').hidden=!a;$('q-d').required=a;
+  $('now').textContent=m?'Este mês':'Esta semana';$('q-pl').textContent=m?'Semana':'Dia';
+  const v=$('q-p').value;
+  $('q-p').innerHTML=s?opt([['','Sem dia fixo'],...D.map((n,i)=>[String(i),n])],v):m?opt([['','Decidir depois'],...weeks(MM).map(w=>[w,span(w)])],v):'';
+  $('prev').disabled=s?W<=W0:MM<='2027-01';$('next').disabled=s?W>=W1:MM>='2027-12';
+}
+const show=()=>{bar();draw()};
+function route(){const v=location.hash.slice(1);view=['semana','mes','ano'].includes(v)?v:'semana';show()}
+const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
+addEventListener('hashchange',route);
+const step=n=>{if(view==='semana')W=lim(add(W,7*n),W0,W1);else MM=mk(Math.max(0,Math.min(11,mi(MM)+n)));show()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('now').onclick=()=>{W=curW();MM=curM();show()};
+$('q-a').innerHTML=$('d-a').innerHTML=opt(Object.entries(A));
+$('quick').onsubmit=e=>{
+  e.preventDefault();const t=$('q-t').value.trim();if(!t)return;
+  if(!ready)return say('Ainda está a carregar. Tenta daqui a um momento.');
+  const a=$('q-a').value,p=$('q-p').value,ids=[],c=Date.now();
+  if(view==='ano')put('metas',nid(),{t,a,d:$('q-d').value,ok:false,c});
+  else if(view==='mes')put('itens',nid(),{t,a,m:MM,w:p,d:'',h:'',p:false,ok:false,c});
+  else{for(let i=0;i<+$('q-r').value;i++){const w=add(W,7*i);if(w>W1)break;const id=nid();ids.push(id);put('itens',id,{t,a,m:wm(w),w,d:p===''?'':add(w,+p),h:$('q-h').value,p:false,ok:false,c})}
+    if(ids.length>1)say(`Adicionado a ${ids.length} semanas.`,()=>ids.forEach(i=>del('itens',i)))}
+  $('q-t').value='';$('q-h').value='';$('q-r').value='1';$('q-t').focus();
+};
+const col=()=>view==='ano'?'metas':'itens',src=()=>view==='ano'?goals:items;
+$('view').addEventListener('change',e=>{const r=e.target.closest('.it');if(r){const x=src().get(r.dataset.id);if(x)put(col(),r.dataset.id,{...x,ok:e.target.checked})}});
+$('view').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.gow){W=b.dataset.gow;go('semana')}
+  else if(b.dataset.gom){MM=b.dataset.gom;go('mes')}
+  else if('carry'in b.dataset){const l=[...items].filter(x=>x[1].w===add(W,-7)&&!x[1].ok);l.forEach(([i,x])=>put('itens',i,{...x,w:W,d:'',m:wm(W)}));say('Passado para esta semana.',()=>l.forEach(([i,x])=>put('itens',i,x)))}
+  else{const r=b.closest('.it');if(r)open(r.dataset.id)}
+});
+function dw(v){$('d-w').innerHTML=opt([['','Decidir depois'],...weeks($('d-m').value).map(w=>[w,span(w)])],v);dd('')}
+function dd(v){const w=$('d-w').value;$('d-d').innerHTML=opt([['','Sem dia fixo'],...(w?D.map((n,i)=>[add(w,i),n+', '+P(add(w,i)).getDate()]):[])],v);$('d-d').disabled=!w}
+function open(id){
+  const x=src().get(id);if(!x)return;edit={id,col:col()};const g=edit.col==='metas';
+  $('d-item').hidden=g;$('d-item').style.display=g?'none':'grid';$('d-goal').hidden=!g;$('d-due').required=g;
+  $('d-t').value=x.t;$('d-a').value=x.a;
+  if(g)$('d-due').value=x.d||'';
+  else{$('d-m').innerHTML=opt(M.map((n,i)=>[mk(i),cap(n)]),mo(x));dw(x.w);dd(x.d);$('d-time').value=x.h||'';$('d-p').checked=!!x.p}
+  $('dlg').showModal();
+}
+$('d-m').onchange=()=>dw('');$('d-w').onchange=()=>dd('');$('d-x').onclick=()=>$('dlg').close();
+$('d-f').onsubmit=e=>{
+  e.preventDefault();const{id,col:c}=edit,x=(c==='metas'?goals:items).get(id),t=$('d-t').value.trim();if(!t)return;$('dlg').close();if(!x)return;
+  const n={...x,t,a:$('d-a').value};
+  if(c==='metas')n.d=$('d-due').value;else Object.assign(n,{m:$('d-m').value,w:$('d-w').value,d:$('d-d').value,h:$('d-time').value,p:$('d-p').checked});
+  put(c,id,n);
+  if(n.p&&!x.p&&n.w&&[...items.values()].filter(y=>y.w===n.w&&y.p).length>3)say('Já tens mais de 3 prioridades nesta semana.');
+};
+$('d-del').onclick=()=>{const{id,col:c}=edit,x=(c==='metas'?goals:items).get(id);$('dlg').close();if(x){del(c,id);say('Apagado.',()=>put(c,id,x))}};
+let drag=null;const zone=e=>e.target.closest?.('[data-w]'),clr=()=>document.querySelectorAll('.over').forEach(z=>z.classList.remove('over')),V=$('view');
+V.addEventListener('dragstart',e=>{const r=e.target.closest?.('.it');if(r&&view!=='ano'){drag=r.dataset.id;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'}});
+V.addEventListener('dragover',e=>{const z=zone(e);if(drag&&z){e.preventDefault();if(!z.classList.contains('over')){clr();z.classList.add('over')}}});
+V.addEventListener('dragend',()=>{drag=null;clr()});
+V.addEventListener('drop',e=>{
+  const z=zone(e),x=items.get(drag);if(!z||!x)return;e.preventDefault();const id=drag,w=z.dataset.w;drag=null;let d=z.dataset.d;
+  if(view==='mes'&&w&&x.d){d=add(w,(P(x.d).getDay()+6)%7);if(d.slice(0,7)!==MM)d=''}
+  put('itens',id,{...x,w,d,m:view==='mes'?MM:wm(w)});
+});
+function status(t){$('status').hidden=!t;$('status').textContent=t||''}
+async function boot(){
+  if(!window.claude){
+    try{load();local=true;status('')}catch{status('Este browser não está a deixar guardar. O que escreveres perde-se ao fechar.')}
+    ready=true;draw();
+    addEventListener('storage',e=>{if(e.key===KEY&&local){try{load();draw()}catch{}}});
+    return;
+  }
+  let n=null;try{n=await window.claude?.use?.('db')}catch{}
+  if(!n){ready=true;status('Podes experimentar, mas nesta vista nada fica guardado. Abre o planner em claude.ai com a tua conta.');return}
+  const timer=setTimeout(()=>status('Está a demorar a carregar. O que vês pode estar desatualizado.'),10000);
+  for(const c of['itens','metas'])n.collection(c).onSnapshot(s=>{
+    const m=new Map(s.docs.map(d=>[d.id,d.data()]));if(c==='itens')items=m;else goals=m;
+    if(!s.metadata.fromCache){loaded[c]=1;if(loaded.itens&&loaded.metas){db=n;ready=true;clearTimeout(timer);status('')}}
+    draw();
+  },()=>{clearTimeout(timer);ready=false;status('Perdeu-se a ligação ao planner. Fecha e volta a abrir a página.')});
+}
+// Copiar e importar
+const DT=/^\d{4}-\d\d-\d\d$/,okD=v=>DT.test(v)?v:'';
+$('io').onclick=()=>{if(!ready)return say('Ainda está a carregar. Tenta daqui a um momento.');$('io-m').textContent='';$('io-t').value=JSON.stringify({itens:Object.fromEntries(items),metas:Object.fromEntries(goals)},null,1);$('io-d').showModal()};
+$('io-x').onclick=()=>$('io-d').close();
+$('io-c').onclick=async()=>{try{await navigator.clipboard.writeText($('io-t').value);$('io-m').textContent='Copiado.'}catch{$('io-t').select();$('io-m').textContent='Texto selecionado. Usa Ctrl+C ou Cmd+C.'}};
+$('io-f').onsubmit=async e=>{
+  e.preventDefault();const out=[];
+  try{
+    const o=JSON.parse($('io-t').value);
+    for(const c of['itens','metas'])for(const[id,x]of Object.entries(o[c]||{})){
+      if(!/^[\w-]{1,60}$/.test(id)||!x||typeof x.t!=='string'||!A[x.a])continue;
+      const b={t:x.t.slice(0,200),a:x.a,ok:!!x.ok,c:+x.c||0,d:okD(x.d)};
+      if(c==='itens')Object.assign(b,{w:okD(x.w),m:/^2027-(0[1-9]|1[0-2])$/.test(x.m)?x.m:'2027-01',h:/^\d\d:\d\d$/.test(x.h)?x.h:'',p:!!x.p});
+      out.push([c,id,b]);
+    }
+  }catch{}
+  if(!out.length){$('io-m').textContent='Não encontrei dados do planner neste texto. Confirma que o copiaste todo.';return}
+  for(const[c,id,b]of out){put(c,id,b);if(db)await chain[id]}
+  $('io-d').close();say(out.length===1?'1 entrada importada.':out.length+' entradas importadas.');
+};
+const F0=['q-t','q-a','q-h','q-r','q-d'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({W,MM,f:F0.map(i=>$(i).value)}));
+const start=d=>{if(d?.W){W=d.W;MM=d.MM;d.f?.forEach((v,i)=>$(F0[i]).value=v)}route()};
+start({});if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+boot();
+}
+</script></body></html>
