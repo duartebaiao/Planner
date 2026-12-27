@@ -39,6 +39,7 @@ nav{display:flex;gap:4px}nav a{color:var(--ink);text-decoration:none;font-weight
 main{padding-block:20px 90px}
 .quick{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:20px}.quick label{flex:1 1 130px}.quick .w{flex:4 1 260px}
 .note{background:var(--soft);border-radius:8px;padding:10px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.clip{position:sticky;top:8px;z-index:2;border:2px solid var(--ink)}.paste{width:100%;margin-bottom:6px;border:2px dashed var(--mut);background:none;font-size:15px}
 .days{display:grid;gap:0}.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:12px 0;min-height:68px}
 .day.hoje h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.day h3 small{display:block;font:400 14px Figtree,sans-serif;color:var(--mut)}
 .over{background:var(--soft);outline:2px dashed var(--mut);outline-offset:-2px}
@@ -73,9 +74,9 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{
 <label id="l-h">Hora (opcional)<input id="q-h" type="time"></label>
 <label id="l-r">Repetir<select id="q-r"><option value="1">Não repetir</option><option value="4">4 semanas</option><option value="8">8 semanas</option><option value="12">12 semanas</option><option value="16">16 semanas</option></select></label>
 <label id="l-d">Prazo<input id="q-d" type="date" min="2026-12-28" max="2027-12-31"></label>
-<button class="main">Adicionar</button></form>
+<button class="main">Adicionar</button><button type="button" id="temas">Gerir temas</button></form>
 <div id="view"></div>
-<p style="margin-top:36px;display:flex;flex-wrap:wrap;gap:8px"><button id="temas">Gerir temas</button><button id="io">Copiar ou importar dados</button></p>
+<p style="margin-top:36px;display:flex;flex-wrap:wrap;gap:8px"><button id="io">Copiar ou importar dados</button></p>
 </main>
 <dialog id="te" aria-labelledby="te-h"><div style="display:grid;gap:16px"><h2 id="te-h">Temas</h2>
 <div class="tl" id="te-l"></div>
@@ -102,7 +103,7 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{
 <label>Tipo<select id="d-k"></select></label>
 <label class="chk"><input id="d-p" type="checkbox">Prioridade da semana</label></div>
 <label id="d-goal">Prazo<input id="d-due" type="date" min="2026-12-28" max="2027-12-31"></label>
-<div class="act"><button type="button" id="d-del">Apagar</button><button type="button" id="d-x">Cancelar</button><button class="main">Guardar</button></div></form></dialog>
+<div class="act"><button type="button" id="d-del">Apagar</button><button type="button" id="d-cp">Copiar</button><button type="button" id="d-x">Cancelar</button><button class="main">Guardar</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Anular</button></div>
 <script>
 {
@@ -126,7 +127,7 @@ const weeks=m=>{const r=[];let w=mon(m+'-01');while(w.slice(0,7)<=m){r.push(w);w
 const span=w=>{const a=P(w),b=P(add(w,6));return a.getMonth()===b.getMonth()?`${a.getDate()} a ${b.getDate()} de ${M[b.getMonth()]}`:`${a.getDate()} ${M[a.getMonth()].slice(0,3)} a ${b.getDate()} ${M[b.getMonth()].slice(0,3)}`};
 const mo=x=>x.d&&x.d>='2027'?x.d.slice(0,7):x.m;
 const opt=(l,v)=>l.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
-let view='semana',W=curW(),MM=curM(),items=new Map,goals=new Map,themes=new Map,lastA='',sig='',db=null,ready=false,loaded={},edit=null,tt;
+let view='semana',W=curW(),MM=curM(),items=new Map,goals=new Map,themes=new Map,lastA='',sig='',clip=null,db=null,ready=false,loaded={},edit=null,tt;
 const chain={};
 // Fora do Claude os dados ficam no localStorage deste browser.
 const KEY='planner2027';let local=false;
@@ -179,18 +180,20 @@ function themeOptions(){
 function draw(){
   themeOptions();
   const k=document.activeElement?.dataset?.k,all=[...items];let h='';
+  const col=clip?'<button class="paste" data-paste>Colar aqui</button>':'';
+  if(clip&&view!=='ano')h+=`<div class="note clip"><span>Copiado: <strong>${esc([clip.h,clip.t].filter(Boolean).join(' '))}</strong>. Cola onde quiseres, as vezes que quiseres.</span><button data-endclip>Terminar</button></div>`;
   if(view==='semana'){
     const l=all.filter(x=>x[1].w===W);prog(l.filter(x=>task(x[1])),'tarefa');$('title').textContent=cap(span(W));
     const old=W===curW()?all.filter(x=>x[1].w===add(W,-7)&&task(x[1])&&!x[1].ok):[];
     if(old.length)h+=`<div class="note"><span>${old.length===1?'Ficou 1 tarefa':`Ficaram ${old.length} tarefas`} por fazer na semana passada.</span><button data-carry>Passar para esta semana</button></div>`;
     const m=wm(W),b=all.filter(x=>!x[1].w&&x[1].m===m).length;
     if(b)h+=`<div class="note"><span>${b} por distribuir em ${M[mi(m)]}.</span><button data-gom="${m}">Distribuir</button></div>`;
-    h+=`<section class="tray" data-w="${W}" data-d=""><h2>Esta semana, sem dia fixo</h2><div class="cards">${list(l.filter(x=>!x[1].d),'O que quiseres fazer sem escolher já o dia aparece aqui.')}</div></section><div class="days">`;
-    h+=D.map((n,i)=>{const d=add(W,i);return`<section class="day${d===today()?' hoje':''}" data-w="${W}" data-d="${d}"><h3>${n}<small>${P(d).getDate()} ${M[P(d).getMonth()].slice(0,3)}</small></h3><div>${dayParts(l.filter(x=>x[1].d===d),d)}</div></section>`}).join('')+'</div>';
+    h+=`<section class="tray" data-w="${W}" data-d=""><h2>Esta semana, sem dia fixo</h2>${col}<div class="cards">${list(l.filter(x=>!x[1].d),'O que quiseres fazer sem escolher já o dia aparece aqui.')}</div></section><div class="days">`;
+    h+=D.map((n,i)=>{const d=add(W,i);return`<section class="day${d===today()?' hoje':''}" data-w="${W}" data-d="${d}"><h3>${n}<small>${P(d).getDate()} ${M[P(d).getMonth()].slice(0,3)}</small></h3><div>${col}${dayParts(l.filter(x=>x[1].d===d),d)}</div></section>`}).join('')+'</div>';
   }else if(view==='mes'){
     const l=all.filter(x=>mo(x[1])===MM);prog(l.filter(x=>task(x[1])),'tarefa');$('title').textContent=cap(M[mi(MM)]);
-    h=`<section class="tray" data-w="" data-d=""><h2>Por distribuir</h2><div class="cards">${list(l.filter(x=>!x[1].w),`Escreve aqui tudo o que queres fazer em ${M[mi(MM)]}. Depois toca em cada coisa para lhe dar uma semana, ou arrasta-a no computador.`)}</div></section><div class="weeks">`+
-    weeks(MM).map(w=>`<section class="wk" data-w="${w}" data-d=""><h3><button data-gow="${w}">${span(w)}</button></h3>${list(l.filter(x=>x[1].w===w),'Nada marcado',1)}</section>`).join('')+'</div>';
+    h+=`<section class="tray" data-w="" data-d=""><h2>Por distribuir</h2>${col}<div class="cards">${list(l.filter(x=>!x[1].w),`Escreve aqui tudo o que queres fazer em ${M[mi(MM)]}. Depois toca em cada coisa para lhe dar uma semana, ou arrasta-a no computador.`)}</div></section><div class="weeks">`+
+    weeks(MM).map(w=>`<section class="wk" data-w="${w}" data-d=""><h3><button data-gow="${w}">${span(w)}</button></h3>${col}${list(l.filter(x=>x[1].w===w),'Nada marcado',1)}</section>`).join('')+'</div>';
   }else{
     const g=[...goals].sort((a,b)=>(a[1].d||'9').localeCompare(b[1].d||'9'));prog(g,'meta');$('title').textContent='Metas de 2027';
     h=`<div class="goals">${g.length?g.map(([id,x])=>{const n=x.d?Math.round((P(x.d)-P(today()))/864e5):0;return`<div class="it k${+T(x.a).c}${x.ok?' ok':''}" data-id="${esc(id)}"><input type="checkbox" data-k="c${esc(id)}" aria-label="Cumprida: ${esc(x.t)}"${x.ok?' checked':''}><button data-k="b${esc(id)}">${esc(x.t)}<br><b>${esc(T(x.a).n)}</b>${x.d?` · até ${P(x.d).getDate()} de ${M[P(x.d).getMonth()]}${x.ok?'':n>1?`, faltam ${n} dias`:n===1?', é amanhã':n===0?', é hoje':', prazo passado'}`:''}</button></div>`}).join(''):'<p class="none">Começa com 3 a 5 metas. Dá a cada uma um resultado que consigas medir e um prazo.</p>'}</div><h2>Os meses</h2><div class="months">${M.map((n,i)=>{const l=all.filter(x=>mo(x[1])===mk(i));return`<button data-gom="${mk(i)}">${cap(n)}<small>${l.length?(k=>[l.length-k.length?`${l.length-k.length} ${l.length-k.length===1?'compromisso':'compromissos'}`:'',k.length?`${k.filter(x=>x[1].ok).length}/${k.length} tarefas`:''].filter(Boolean).join('<br>'))(l.filter(x=>task(x[1]))):'Por planear'}</small></button>`}).join('')}</div>`;
@@ -235,6 +238,14 @@ $('view').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.gow){W=b.dataset.gow;go('semana')}
   else if(b.dataset.gom){MM=b.dataset.gom;go('mes')}
+  else if('endclip'in b.dataset){clip=null;draw()}
+  else if('paste'in b.dataset){
+    const z=b.closest('[data-w]'),w=z.dataset.w;let d=z.dataset.d;
+    // No mês, mantém o dia da semana do original
+    if(view==='mes'&&w&&clip.d){d=add(w,(P(clip.d).getDay()+6)%7);if(d.slice(0,7)!==MM)d=''}
+    const id=nid();put('itens',id,{...clip,w,d,m:view==='mes'?MM:wm(w),ok:false,c:Date.now()});
+    say(d?`Colado em ${D[(P(d).getDay()+6)%7].toLowerCase()}, ${P(d).getDate()} de ${M[P(d).getMonth()]}.`:'Colado.',()=>del('itens',id));
+  }
   else if('carry'in b.dataset){const l=[...items].filter(x=>x[1].w===add(W,-7)&&task(x[1])&&!x[1].ok);l.forEach(([i,x])=>put('itens',i,{...x,w:W,d:'',m:wm(W)}));say('Passado para esta semana.',()=>l.forEach(([i,x])=>put('itens',i,x)))}
   else{const r=b.closest('.it');if(r)open(r.dataset.id)}
 });
@@ -242,7 +253,7 @@ function dw(v){$('d-w').innerHTML=opt([['','Decidir depois'],...weeks($('d-m').v
 function dd(v){const w=$('d-w').value;$('d-d').innerHTML=opt([['','Sem dia fixo'],...(w?D.map((n,i)=>[add(w,i),n+', '+P(add(w,i)).getDate()]):[])],v);$('d-d').disabled=!w}
 function open(id){
   const x=src().get(id);if(!x)return;edit={id,col:col()};const g=edit.col==='metas';
-  $('d-item').hidden=g;$('d-item').style.display=g?'none':'grid';$('d-goal').hidden=!g;$('d-due').required=g;
+  $('d-item').hidden=g;$('d-item').style.display=g?'none':'grid';$('d-goal').hidden=!g;$('d-cp').hidden=g;$('d-due').required=g;
   $('d-t').value=x.t;$('d-a').innerHTML=opt([...(themes.has(x.a)?[]:[['','Escolhe um tema']]),...tlist().map(([i,t])=>[esc(i),t.n])],x.a);
   if(g)$('d-due').value=x.d||'';
   else{$('d-m').innerHTML=opt(M.map((n,i)=>[mk(i),cap(n)]),mo(x));dw(x.w);dd(x.d);$('d-time').value=x.h||'';$('d-s').value=x.s||'';auto('d-time','d-s');kinds(x.k||'');$('d-p').checked=!!x.p}
@@ -258,6 +269,8 @@ $('d-f').onsubmit=e=>{
   put(c,id,n);
   if(n.p&&!x.p&&n.w&&[...items.values()].filter(y=>y.w===n.w&&y.p).length>3)say('Já tens mais de 3 prioridades nesta semana.');
 };
+$('d-cp').onclick=()=>{const x=items.get(edit.id);$('dlg').close();if(x){clip={...x};draw();say('Copiado. Escolhe onde colar.')}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&clip&&!document.querySelector('dialog[open]')){clip=null;draw()}});
 $('d-del').onclick=()=>{const{id,col:c}=edit,x=box(c).get(id);$('dlg').close();if(x){del(c,id);say('Apagado.',()=>put(c,id,x))}};
 let drag=null;const zone=e=>e.target.closest?.('[data-w]'),clr=()=>document.querySelectorAll('.over').forEach(z=>z.classList.remove('over')),V=$('view');
 V.addEventListener('dragstart',e=>{const r=e.target.closest?.('.it');if(r&&view!=='ano'){drag=r.dataset.id;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'}});
